@@ -62,4 +62,4 @@ The small scalar example interval uses a separate test with fixed parameters. Th
 
 ## Status
 
-AI assistance was used in developing the arguments, manuscript, code and separate internal review. These are research results awaiting external review. They carry no guarantee of priority or peer acceptance. [Research index](https://github.com/vivilfollow925925-bit/eureka-research)
+This preprint has undergone internal mathematical and computational checks. External peer review and priority remain open. [Research index](https://github.com/vivilfollow925925-bit/eureka-research)

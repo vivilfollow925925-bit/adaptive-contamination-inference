@@ -7,7 +7,7 @@
     },
     {
       "file": "eureka.tex",
-      "sha256": "b7467199da05a9205e7edc5f493771d5f8f40625a2486204bc6659fc40886f95"
+      "sha256": "3783b7a124c977ab495fa7ba4bfaeb217476351b55b051af0dd2ca22348b5dff"
     },
     {
       "file": "experiments/exact.py",
@@ -23,7 +23,7 @@
     },
     {
       "file": "paper/inference.pdf",
-      "sha256": "76d36773db473ac0d1789b80a188e142cd1cedeaaf90aab0720fe396790c3dfc"
+      "sha256": "240afa7ebbfe3fcb324aad5254cc52a72ed2e56fbbd0e755b4caaec474eb6d30"
     },
     {
       "file": "paper/main.tex",
