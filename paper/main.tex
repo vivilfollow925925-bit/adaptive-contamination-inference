@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\input{../eureka.tex}
+\newcommand{\shorttitle}{Adaptation with trusted data}
+\newcommand{\seriesname}{Statistics II}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lab}{\mathcal I}
+\newcommand{\Md}{M_{\rm del}}
+\newcommand{\act}{\mathrm{act}}
+\hypersetup{pdftitle={What can targeted deletion hide? Adaptive mean inference with trusted data}}
+\begin{document}
+\paperheading{ROBUST STATISTICS}{What can targeted deletion hide?\\Adaptive mean inference with trusted data}
+\begin{summary}
+A sample may contain corrupted observations and a smaller trusted sample may also be available. The moment order, scale and size of the contamination are unknown. We characterize the attainable point estimation errors and honest confidence diameters simultaneously across an arbitrary set of parameter combinations. An adversary may corrupt randomly marked locations, and may also select a limited number of additional locations after inspecting the data. At fixed marking bounds, allowing a smaller or equal fraction of additional targeted changes preserves the order of point estimation profiles and adds an explicit term to the optimal honest diameters. In particular, independent mixture contamination and adaptive replacement can require polynomially different diameters on the same clean law. Our bounds are dimension free for centered norm moments in a separable Hilbert space. A finite-sample scalar example separates the two contamination models at 3,072 observations.
+\end{summary}
+
+\section{Random locations and targeted deletion}
+An observed sample with small spread may come from a concentrated population. It may also result from erasing the few large observations in a population with a very different mean. The second possibility depends on how the corrupted locations were selected. How much of this uncertainty has to be reflected in a confidence set? Does the same distinction affect estimation of a single point?
+
+\subsection{The experiment}
+Let $\HH$ be a nonzero separable real Hilbert space. A clean law $P$ has Bochner mean $\mu$. A nonempty known set $\lab$ consists of labels
+\[
+ (p_i,s_i,e_i,b_i),\qquad
+ 1<p_i\le2,\quad 0\le s_i<\infty,\quad 0\le b_i\le e_i\le1/64.
+\]
+At the true unknown label $i$ the clean law satisfies
+\begin{equation}\label{eq:moment}
+ \left(\EE_P\norm{X-\mu}^{p_i}\right)^{1/p_i}\le s_i .
+\end{equation}
+For $p_i=2$ this controls the trace of the covariance. Control of all directional moments alone would give a larger class.
+
+There are $n\ge1$ untrusted and $m\ge0$ trusted observations. Initially all are independent draws from $P$. The trusted observations are unchanged. The following rules apply to the untrusted sample.
+\begin{enumerate}
+ \item Independently mark each location with probability $e_i$, independently of all observations.
+ \item An adversary may replace values at any marked locations and at most $\lfloor n b_i\rfloor$ further locations of its choice.
+\end{enumerate}
+The adversary may inspect all clean observations, including the trusted ones, and the marks before acting. It may randomize and coordinate the replacements. The marks and the selected locations are hidden from the statistician. All procedures and strategies are measurable. The bounds on $e_i,b_i$ are separate, so the number of allowed changes can exceed $n e_i$. The parameter $b_i$ measures the ability to remove observations selectively.
+
+Two classical experiments will also be considered separately.
+\begin{itemize}
+ \item In the \emph{mixture} experiment the untrusted observations are independent draws from $(1-e_i)P+e_iG$ for any law $G$, independently of the trusted sample. One can include any smaller fraction by modifying $G$. This is a submodel when $b_i=0$.
+ \item In the \emph{replacement} experiment there are no marks and up to $\lfloor n e_i\rfloor$ adaptive replacements. This is a submodel when $b_i=e_i$.
+\end{itemize}
+We give matching results also within each submodel. All probability guarantees are at a fixed sample size and a fixed prescribed confidence level.
+
+\subsection{Two profiles}
+Write $x\vee y=\max(x,y)$ and $x\wedge y=\min(x,y)$. Assume
+\[
+ 0<\delta\le1/8,\quad L=\log(128/\delta),\quad
+ t=\frac L{n\vee m}\le\frac1{64},\quad u=\frac Lm
+\]
+with $u=\infty$ at $m=0$. Define
+\begin{align*}
+ a_i&=1-1/p_i,\qquad f_i(x)=s_i x^{a_i},\\
+ q_i&=t\vee(e_i\wedge u),\qquad d_i=t\vee(b_i\wedge u),\\
+ h&=\sup_i q_i,\qquad H(x)=\sup_i f_i(x),\qquad \Md=\sup_i f_i(d_i).
+\end{align*}
+The quantities $q_i$ and $d_i$ limit the effective contamination and targeted deletion fractions by the accuracy of the trusted data and impose a sampling floor.
+
+For any positive finite weights $(w_i)_{i\in\lab}$ let $\mathcal R(w)$ be the infimum of the multipliers $R\ge0$ for which one estimator satisfies
+\[
+ \PP(\norm{\hat\mu-\mu}>R w_i)\le\delta
+\]
+at every label $i$, uniformly over laws and adversaries there. The weights are known. Computing deterministic suprema over a supplied set of labels is a separate issue.
+\begin{theorem}[Point estimates]\label{thm:point}
+Set $\Lambda=\sup_{i,j}f_i(q_j)/(w_i+w_j)$. Then
+\[
+ \frac{\Lambda}{6}\le\mathcal R(w)\le 612\Lambda .
+\]
+On the real line the upper constant can be replaced by $136$.
+\end{theorem}
+
+Call a confidence set $C$ honest if $\PP(\mu\in C)\ge1-\delta$ at every label, uniformly over all allowed experiments. Its diameter is measured in the Hilbert norm.
+\begin{theorem}[Honest inference]\label{thm:conf}
+For each label $j$ put
+\begin{equation}\label{eq:diameter}
+ D_j=\max\{H(q_j),\, f_j(h),\,\Md\}.
+\end{equation}
+If an honest set satisfies $\PP(\diam C\le c_j)\ge1-\delta$ uniformly at label $j$, then $c_j\ge D_j/6$. Conversely, one closed ball satisfies
+\[
+ \PP\{\mu\in C,\ \diam C\le 62000D_j\}\ge1-\delta
+\]
+at every label $j$. Infinite diameters allow the entire space.
+\end{theorem}
+
+Both results hold for the mixture experiment with $b_i=0$ throughout and for the replacement experiment with $b_i=e_i$ throughout. They also hold if the upper bounds in \eqref{eq:moment} are replaced by equalities. The numerical constants in Theorems~\ref{thm:point} and~\ref{thm:conf} are conservative. They make the uniformity in moment order, dimension, sample sizes and label set explicit.
+
+\topic{Interpreting the extra term}
+For mixtures $\Md=H(t)$ is absorbed in $H(q_j)$. For adaptive replacement it is $\sup_i f_i(q_i)$. In the general experiment it depends only on how many observations can be targeted, with the same trusted-sample cutoff. That term reflects the possibility of erasing a rare part of \emph{some other} distribution while leaving data consistent with label $j$. The point profile only sees the ordered pairs $f_i(q_j)$. Two labels can be allowed different point losses, while on the part of mass $\rho$ shared by two observation laws an honest set must cover both means on mass at least $\rho-2\delta$.
+
+\topic{A polynomial difference}
+Take $p\in[4/3,2]$, $s=1$ and $e\in[0,E]$ with fixed $0<E\le1/64$. Fix confidence and let $m\asymp\sqrt n$. Then $h\asymp\sqrt t$. At the clean label $(2,1,0,0)$ the mixture diameter has order $t^{1/4}$ and the replacement diameter has order $t^{1/8}$. Under the moment upper bounds the replacement lower bound already holds on the all-zero law. If $b=\min(e,B)$ for a common allowance $B$, the diameter at this label has order
+\[
+ \max\{t^{1/4},(t\vee(B\wedge h))^{1/4}\}.
+\]
+This gives intermediate powers even though the point profile is unchanged.
+
+\section{A shared part of the data laws}\label{sec:lower}
+All the lower bounds use one fixed unit direction, identified with the real line. Fix ordered labels $i,j$. At $i$ put mass $r=q_j/16$ at $v=s_i(2r)^{-1/p_i}$ and the rest at zero. At $j$ take the clean point mass at zero. The centered moment of order $p_i$ in the first law is at most $2rv^{p_i}$, and the separation of means is
+\[
+ rv=2^{-1/p_i}16^{-a_i} f_i(q_j)\ge f_i(q_j)/\sqrt{32}.
+\]
+When $q_j=t$ leave both samples unchanged and consider the all-zero outcome. When $q_j>t$ we have $e_j\ge q_j$ and $m q_j\le L$. In that case leave $i$ unchanged and simulate its untrusted sample at $j$ by placing a spike at a marked location with probability $r/e_j$. This is an independent mixture. In the pure replacement experiment simulate independent spikes at rate $r$ and make the changes only if their number is within budget. By Markov's inequality the truncation probability is at most $1/16$, since a count exceeding $\lfloor n e_j\rfloor$ is larger than $n e_j$. Use the same independent indicators for the spikes at $i$ and the proposed spikes at $j$. The untrusted samples coincide whenever truncation is unnecessary. Require also that the trusted sample at $i$ have no spike.
+
+In either case the laws of the full observed data share a submeasure of mass at least
+\begin{equation}\label{eq:overlap}
+ (15/16)\exp[-(1024/1023)L/8]>3\delta .
+\end{equation}
+Indeed $r\le1/1024$, $-\log(1-r)\le1024r/1023$ and $(n+m)t\le2L$. In the second case the untrusted coupling is independent of the trusted observations. The numerical comparison is tightest at $\delta=1/8$. One may include the statistician's random seed in this common part.
+
+Removing the two point failures forces the sum of the allowed errors to cover the separation. Removing both coverage failures and either diameter failure forces each diameter allowance to cover the separation. Taking suprema in both orientations proves the point lower bound and the terms $H(q_j)$ and $f_j(h)$, using continuity of $f_j$. For the additional term, at label $i$ put $r=d_i/16$ instead. When $d_i>t$ erase all untrusted spikes if their count is at most $\lfloor nb_i\rfloor$ and leave label $j$ unchanged. The same proof of \eqref{eq:overlap} applies because $b_i\ge d_i$ and $md_i\le L$. At $d_i=t$ use all zeros as before.
+
+For exact moments, let a clean law with mean $\mu$ have centered $p$th moment $c\le s^p$. Replace an arbitrarily small fraction $\eta>0$ of its law by equal point masses on the same line at $\mu\pm[(s^p-(1-\eta)c)/\eta]^{1/p}$. This preserves the mean and attains the constraint. Keep the contaminant or strategy unchanged. Coupling all the initial draws bounds the change of each observed law in total variation by $(n+m)\eta$. Extending any strategy by inaction off its original support, the shared mass decreases by at most $2(n+m)\eta$. The strict inequality in \eqref{eq:overlap} therefore persists for sufficiently small $\eta$. The upper bounds apply without change.
+
+\section{Point estimation on a finite grid}\label{sec:point}
+For a finite list of vectors, choose a member minimizing the radius of a closed ball about that member containing strictly more than half the list. Break ties by index. If a strict majority lies within $r$ of a point $z$, the chosen member lies within $3r$ of $z$. Indeed a good member admits radius $2r$, and the selected ball meets the good majority. We call this the majority center. A scalar median has the same property with factor one.
+
+\subsection{Simultaneous comparison estimates}
+Take the finite grid $t,2t,4t,\ldots<h$ and add the endpoint $h$, omitting duplicates. At level $g=u$ use the trusted sample and otherwise use the untrusted one. If $m\ge n$ the only level is $t=u$ and uses trusted data. At any valid level $g\ge q_i$, an untrusted source has $e_i\le g$ and $b_i\le g$. Write $d$ for the size of the source, so $dg\ge L$.
+
+Use disjoint blocks of $\ell=\lfloor 1/(12g)\rfloor$ observations, ignoring the remainder, and let $z_g$ be the majority center of the block means, or their scalar median. There are $K\ge12dg-1\ge11dg$ blocks and $\ell\ge1/(16g)$. For $p=p_i$, $s=s_i$ and independent centered clean observations $Z_l$, symmetrization with independent copies $Z_l'$ and independent fair signs $\xi_l$ gives
+\begin{align*}
+ \EE\norm{\sum_{l=1}^{\ell} Z_l}^p
+ &\le\EE\norm{\sum_l \xi_l(Z_l-Z_l')}^p
+ \le\EE\left(\sum_l\norm{Z_l-Z_l'}^2\right)^{p/2}
+ \le 2^p\ell s^p .
+\end{align*}
+We used Jensen's inequality, the squared Hilbert norm identity after averaging over signs, then subadditivity at exponent $p/2$. For $s>0$ a clean block mean misses the radius $24s g^{1-1/p}$ with probability at most
+\[
+ 12^{-p}16^{p-1}\le1/9.
+\]
+For $s=0$ this failure is impossible. A block contains a mark with probability at most $1/12$. The indicators of either bad event are independent across blocks. Targeting can spoil at most $dg\le K/11$ further blocks even if chosen after seeing all the data. Thus the probability of losing the strict majority is at most
+\[
+ \exp\big[-2K(1/2-1/11-1/12-1/9)^2\big]\le\exp(-dg)
+\]
+by Hoeffding's inequality. Here and below this estimate for sums of independent indicators follows by integrating the centered log moment generating function twice, since its second derivative is a Bernoulli variance bounded by $1/4$, and optimizing exponential Markov.
+
+At true label $i$ a union bound gives the event
+\begin{equation}\label{eq:grid}
+ \norm{z_g-\mu}\le C f_i(g)\quad\text{at all }g\ge q_i,
+ \qquad C=72\quad (24\text{ on the line})
+\end{equation}
+with failure probability at most $3\ee^{-L}$. For $n>m$ the dyadic levels before the endpoint have $dg=2^k L$ and the endpoint contributes at most $\ee^{-L}$. The event is valid simultaneously for every way of using the marks and targeted changes.
+
+\subsection{Selecting a point from the estimates}
+Assign each label to the first level $g_k\ge q_i$ and keep occupied bins in increasing order. Then $g_k\le2q_i$ for each member $i$ of bin $k$. Let $w_k^\circ$ be the infimum of the weights in that bin. Suppose $0<\Lambda<\infty$. Write $z_k=z_{g_k}$ and put
+\[
+ A=2\sqrt2 C\Lambda,\qquad
+ R_k=\max\left\{A w_k^\circ,\ \max_{l\ge k}
+    \big(\norm{z_k-z_l}-A w_l^\circ\big)\right\}.
+\]
+The construction ensures $\norm{z_k-z_l}\le R_k+R_l$ for all pairs. On \eqref{eq:grid}, for true label $i$ in bin $k$ and any $j$ in bin $l\ge k$,
+\[
+ \norm{z_k-z_l}\le2C f_i(g_l)\le A(w_i+w_j).
+\]
+Taking infima implies $R_k\le A w_i$, and $\norm{z_k-\mu}\le A w_i$ by the diagonal pair. Choose $z_l$ minimizing $R_l$, breaking ties by index. Its error is at most $3A w_i\le612\Lambda w_i$. On the line the intervals of radii $R_l$ about $z_l$ intersect pairwise, hence share a common point. Project the center at the last occupied level onto this common intersection. Its error is at most $2A w_i\le136\Lambda w_i$.
+
+If $\Lambda=0$ all scales vanish and $z_h$ is exact on the grid event. Infinite $\Lambda$ was handled by the lower bound. Given $h$ and $\Lambda$, the construction uses only finitely many bin infima even for an uncountable label set.
+
+\section{A confidence ball with partial targeted deletion}\label{sec:ball}
+If $H(t)=\infty$ use the whole space. If $H(t)=0$ use the singleton $z_h$. For $m\ge n$ the ball about $z_t$ of radius $72H(t)$ suffices. Hence assume $n>m$ and $0<H(t)<\infty$. All the other envelopes are then finite since $t>0$ and $a_i\le1/2$.
+
+\topic{Why an extra argument is needed}
+The center of a clipping rule and its cutoff may themselves be corrupted, and a replacement can depend on data reserved for validation. We form many disjoint pilot groups. For each pilot we analyze its \emph{latent clean} version against the validation sample. We will need only a large fraction of the pilots to succeed. Targeting cannot invalidate all those pilots. This avoids conditioning on an observed data-dependent choice that could reveal the validation sample.
+
+\subsection{Pilots and validation data}
+Take as active source the trusted sample if $h=u$, and the untrusted sample otherwise. Let $d$ be its size. Then $dh\ge L$, and if the source is untrusted, $e_j,b_j\le h$ at every label $j$. Use the first $\lfloor d/2\rfloor$ observations for pilots and the remaining $d'\ge d/2$ for active validation. For tail validation take the active validation sample if it is untrusted, and all $n$ untrusted observations otherwise. Its size $n'$ satisfies $n'\ge n/2$.
+
+Partition the pilot observations into disjoint groups of size $k=\lfloor1/(32h)\rfloor\ge2$, discarding leftovers. There are $K\ge15dh$ groups, since $K\ge16dh-1/k-1$. For each group use its first value $Z$ and put
+\[
+ B=\max_{2\le l\le k}\norm{X_l-Z}
+\]
+using the other values in that group. In the procedure these are the observed values. For the analysis below use the clean versions of all groups before any changes.
+
+Fix a true label $j$ and abbreviate $p=p_j$, $s=s_j$, $a=a_j$, $e=e_j$, $b=b_j$, $q=q_j$. Call a latent pilot good if it has no marks and
+\begin{equation}\label{eq:pilot}
+ \norm{Z-\mu}\le16s,\quad
+ B\le17s h^{-1/p},\quad
+ P\{\norm{X-Z}>B\}\le384h ,
+\end{equation}
+where $P$ here and below refers to a fresh clean draw with the pilot held fixed. The probability of a bad pilot is at most
+\[
+ \pi=1/32+1/16+1/32+\ee^{-4}.
+\]
+Indeed the first two terms pay for marks and the first observation by Markov. Given the stated bound on $Z$, the $L^p$ norm of $\norm{X-Z}$ is at most $17s$, so the probability of exceeding the upper bound on $B$ is at most $(k-1)h$. With $k-1\ge1/(96h)$ the probability that the maximum leaves tail mass exceeding $384h$ is at most $\ee^{-4}$. This follows by inverse distribution sampling with $k-1$ uniforms and also holds for distributions with atoms.
+
+The pilots are independent before changes. Hoeffding bounds the chance that at least one third are bad by $\exp[-2K(1/3-\pi)^2]\le\ee^{-L}$. Targeting can touch at most $dh\le K/15$ additional groups. We next analyze validation for a fixed good latent pilot. The events used in this analysis will suffice for \emph{every} permitted use of the validation marks and targeted changes.
+
+
+\subsection{Estimating the clipped part}
+Let $W(X)$ be the radial projection of $X-Z$ onto the closed ball of radius $B$ about zero. Write $v=\EE_P\norm{W}^2$, and let $V$ be the empirical average of $\norm W^2$ on the observed active validation data. On that same sample compute $M$ as the majority center of block means of $W$ with block size $\ell=\lfloor1/(24h)\rfloor$. Use
+\begin{equation}\label{eq:Rc}
+ R_c=80\sqrt{hV}+216hB .
+\end{equation}
+We claim that except with probability $4\ee^{-L}$,
+\begin{equation}\label{eq:center}
+ \norm{M-\EE_P W}\le R_c\le 8000 f_j(h).
+\end{equation}
+
+First $\ell\ge1/(36h)$ and at least $11dh$ blocks are available. Each clean block mean has expected squared error at most $v/\ell$ by independence. Its probability of exceeding $18\sqrt{hv}$ in norm error is at most $1/9$. At most $1/24$ is added to this probability by marks. At most $1/11$ of the blocks can be targeted. The majority calculation of Section~\ref{sec:point} gives
+\[
+ \norm{M-\EE_P W}\le 54\sqrt{hv}
+\]
+except with probability $\ee^{-L}$.
+
+We use the following elementary bound twice. For $D$ independent observations in $[0,1]$ with common mean $w$, their average $\bar Y$ satisfies
+\begin{equation}\label{eq:chord}
+ (1-\ee^{-1})w-x\le\bar Y\le(\ee-1)w+x
+\end{equation}
+with each tail costing at most $\exp(-Dx)$. Bound $\exp(\pm Y)$ by its chord on $[0,1]$, use $1+y\le\exp(y)$, and apply exponential Markov.
+
+The number of active validation marks exceeds $4hd'$ with probability at most
+$\exp[-(4\log4-3)hd']\le\ee^{-L}$ by the binomial exponential bound at $\log4$. Additional changes affect at most $dh\le2hd'$ values. Thus $V$ differs from the latent clean average by at most $6hB^2$. Apply \eqref{eq:chord} to the clean squared norms divided by $B^2$ with $x=2h$, at cost $2\ee^{-L}$. We have
+\[
+ v\le2V+16hB^2,\qquad V\le2v+8hB^2 .
+\]
+Zero $B$ or zero variance bounds are immediate. This proves coverage in \eqref{eq:center}. For its size, $v\le(17s)^p B^{2-p}\le (17 f_j(h))^2/h$ when $B>0$. Since $h B\le17 f_j(h)$, we obtain $R_c\le 17(80\sqrt{10}+216) f_j(h)\le8000 f_j(h)$.
+
+\subsection{Estimating what the clipping removed}
+Put
+\[
+ R(X)=(\norm{X-Z}-B)_+,\qquad T=\EE_P R(X).
+\]
+By H\"older's inequality and \eqref{eq:pilot},
+\begin{equation}\label{eq:tail}
+ \norm{\mu-Z-\EE_P W}\le T\le17s(384h)^a\le334 f_j(h).
+\end{equation}
+The right side is small at the true label but generally unknown. At each level $r$ of the full grid from Section~\ref{sec:point}, define $J_r=17H(r)$, $A_r=J_r/r$ and $F_r=\min(R,A_r)$. Let $U_r$ be the mean of $F_r$ on the observed tail validation data and use the radius
+\begin{equation}\label{eq:Rt}
+ R_t=\min\big\{334 H(h),\
+    334\Md+\min_r(2U_r+5J_r)\big\}.
+\end{equation}
+We prove
+\begin{equation}\label{eq:tailresult}
+ T\le R_t\le2080D_j
+\end{equation}
+except with probability at most $6\ee^{-L}$. The one-sided nature of the first inequality is crucial.
+
+\topic{Lower control after deletions}
+For all levels,
+\[
+ T-\EE_P F_r\le (17s)^p A_r^{1-p}\le J_r .
+\]
+If $b>h$, necessarily $d_j=h=u$. Then $T\le334\Md$, which suffices. Otherwise put $w=t\vee b=d_j$ and, in the proof only, $B'=17s w^{-1/p}$, $G_r=\min(F_r,B')$. Similarly $\EE_P(F_r-G_r)\le17 f_j(w)\le17\Md$, also for $s=0$ by direct inspection.
+
+For the validation draw $X_l$ with mark indicator $\xi_l$ use the latent variable $(1-\xi_l)G_r(X_l)$. Its mean is $(1-e)\EE_PG_r$. The observed average $U_r$ is at least the average of these variables minus $2bB'$, because the score is nonnegative and at most $nb$ additional locations are targeted. Applying the lower half of \eqref{eq:chord} after division by $A_r$ with $x=2r$ gives
+\[
+ U_r\ge \tfrac12\EE_PG_r-2 J_r-2bB'
+ \quad\Longrightarrow\quad T\le2U_r+5J_r+85\Md.
+\]
+Here $(1-\ee^{-1})(1-e)>1/2$ and $bB'\le17\Md$. The bound holds regardless of which observations were targeted. Together with \eqref{eq:tail} this gives $T\le R_t$.
+
+\topic{Upper control of the observed tail}
+If $e>h$ then $q=h$ and the deterministic cap in \eqref{eq:Rt} suffices. If $e\le h$ take the first grid point $r\ge q$, so $e\le r\le2q$. The latent variables
+\[
+ (1-\xi_l)F_r(X_l)+\xi_l A_r
+\]
+have mean at most $T+e A_r$. Their average plus $2bA_r$ dominates $U_r$. The upper half of \eqref{eq:chord} at $x=2r$ gives $U_r\le2T+6J_r$. Thus
+\[
+ R_t\le334\Md+4T+17J_r
+ \le (334+4\cdot334+17^2\sqrt2)D_j\le2080D_j.
+\]
+Each use of \eqref{eq:chord} costs at most $\exp(-2n'r)\le\exp(-nr)$. Summing both tails over the dyadic grid and endpoint gives $6\ee^{-L}$. These events concern independent latent observations for each fixed pilot. They need no independence across grid levels or between the central and tail estimates.
+
+\subsection{Combining pilots without observing their quality}
+Every pilot supplies the ball with center $Z+M$ and radius $R_c+R_t$, using the observed pilot values. On the events just established, each good untouched pilot passing validation supplies a ball containing $\mu$ with radius at most $10100D_j$.
+
+For group $k$, let $E_k$ be the failure of the concentration inequalities used in \eqref{eq:center} and \eqref{eq:tailresult}, evaluated using the original group, the original validation data and the marks. These events are for analysis only. Conditioning only on that group's original data and marks, $\PP(E_k)\le10\ee^{-L}$ whenever this latent pilot is good. For any permitted adversary the number of unsuccessful balls is at most the sum of the number of bad latent groups, the number touched by targeted changes and
+$\sum_k\one_{\{\text{good latent group }k\}}\one_{E_k}$. The last count has expectation at most $10K\ee^{-L}$. Markov's inequality bounds the probability that this count reaches $K/12$ by $120\ee^{-L}$. With probability at least $1-121\ee^{-L}>1-\delta$ the fraction that are good, untouched and successful is therefore greater than
+\[
+ 1-1/3-1/15-1/12>1/2 .
+\]
+This argument uses the same validation observations for many pilots. It never conditions on an adversary leaving a pilot untouched.
+
+For the observed balls $(c_i,r_i)$ take the smallest $r\ge0$ for which some listed center $c$ satisfies
+\[
+ \#\{i:r_i\le r,\ \norm{c_i-c}\le2r\}>K/2.
+\]
+This is a finite minimization of order statistics of $\max(r_i,\norm{c_i-c}/2)$, with ties broken by index. Return the ball of radius $3r$ about $c$. Any successful center witnesses feasibility at $10100D_j$ on the majority event. The selected set of indices meets the successful majority, so the output covers $\mu$ and has diameter at most $60600D_j$. This completes the proof of Theorem~\ref{thm:conf}.
+
+
+\section{Consequences for adaptation}\label{sec:consequences}
+\subsection{An explicit cost on a product set}
+Let the parameters vary independently over $a\in[a_0,\bar a]\subset(0,1/2]$, $s_i\in[s,S]$ with $s>0$, and $e_i\in[0,E]$. The choices of $b_i$ do not affect Theorem~\ref{thm:point}. Put $\kappa=S/s$. The one-label comparison gives oracle errors of order $w_i=f_i(q_i)$. For these weights,
+\[
+ \Lambda=\sup_{a_0\le a\le\bar a,\ t\le q\le h}
+ \frac{q^a}{t^a+q^{\bar a}/\kappa}.
+\]
+Indeed take the first label's scale largest and its contamination smallest, and the other label's scale smallest and exponent largest. The ratio lies between half and all of the maximum of $\min\{(q/t)^a,\kappa q^{a-\bar a}\}$. At fixed $a$ take $q=\min(h,(\kappa t^a)^{1/\bar a})$, the meeting point of the increasing and nonincreasing terms capped by $h$.
+
+Put $z=\log(1/t)$ and $k=\log\kappa$. The remaining maximization is over the smaller of $a\log(h/t)$ and $a[k+(\bar a-a)z]/\bar a$. A maximizing exponent is
+\[
+ \min\left(\bar a,\max\left\{a_0,\frac{\bar a\log(1/h)+k}{z},
+                                  \frac{\bar a+k/z}{2}\right\}\right).
+\]
+This compares the intersection with the vertex of the quadratic. In particular take fixed $E>0$, fixed confidence, $\kappa=1$, $a_0\le1/4$, $\bar a=1/2$ and $m=\lfloor n^\gamma\rfloor$ with $0\le\gamma\le1$. Then $t\asymp n^{-1}$ and $h\asymp n^{-\gamma}$. The optimal simultaneous multiplier on the labelwise oracle errors has order
+\[
+ \begin{cases}
+ n^{1/8}&0\le\gamma\le1/2,\\
+ n^{\gamma(1-\gamma)/2}&1/2\le\gamma\le1 .
+ \end{cases}
+\]
+The first regime includes $m=0$ as well. Constants at a fixed endpoint may depend on the fixed confidence and $E$.
+
+\subsection{Unbounded scales and coupled labels}
+If $\sup_i s_i=\infty$, then $H(t)\ge\sqrt t\sup_i s_i=\infty$ and no label admits a finite uniform high-probability honest diameter bound. For points, at a fixed moment order and positive scales the oracle multiplier is always at most a constant times $(h/t)^a$. This order is attained if arbitrarily large scales occur at $q=t$ and a fixed finite scale occurs at $q=h$. For the coupled set $(s_i,e_i)\in\{(1,0)\}\cup\{(r,E):r\ge1\}$ every cross term is bounded by one of the two own-label rates, so the point multiplier is bounded. The independence of the parameter ranges in the preceding calculation is therefore important.
+
+\section{A finite-sample separation on the same distribution}\label{sec:finite}
+Here we use a separate scalar confidence interval with a known variance envelope. The numerical constants below follow from exact arithmetic comparisons.
+
+\begin{prop}\label{prop:finite}
+Take $n=3072$, $m=0$, $p=2$, $s=1$, $e=1/64$ and $\delta=0.05$. Let $P_0$ assign equal mass to $-0.05$ and $0.05$.
+\begin{enumerate}
+ \item For the experiment with independent marks and no targeted locations there exists a $95\%$ honest interval on the whole variance class with diameter at most $0.074$ on \emph{every} sample in $\{-0.05,0.05\}^n$.
+ \item Under the same observation law $P_0^n$, every $95\%$ honest confidence set for the pure replacement experiment has diameter greater than $0.2247$ with probability greater than $0.894$.
+\end{enumerate}
+\end{prop}
+In the first part all marked values can be chosen jointly after inspecting the clean sample. In the second part at most 48 changes are permitted.
+
+\begin{proof}
+Take $a=0.99$, $b=0.01$, $\lambda=0.07$ and $c=\lambda^2/(4a)$. For sign $v\in\{-1,1\}$ and candidate mean $\theta$ use the positive factor
+\[
+ F_v(x,\theta)=1+\clip_{[-a,b]}(\lambda v(\theta-x)).
+\]
+At the clean mean, $\EE_P F_v(X,\mu)\le1+c$, since $\clip_{[-a,b]}(z)\le z+z^2/(4a)$ by completing the square. For an observed value at a marked location the factor is at most $1+b$. For the whole product replace each factor at a mark by this upper bound. The resulting product involves only independent clean variables and independent marks, and has expectation at most $[1+(1-e)c+eb]^n$.
+
+Reject $\theta$ when for either sign the mean log factor on the observed sample exceeds
+\[
+ x+\log(1+(1-e)c+eb),\qquad x=\log(40)/3072 .
+\]
+Markov and a union bound give coverage. The nonrejection set is an interval by monotonicity in the two opposite directions. If empty use a fixed singleton. For any sample in the stated support evaluate the test at $\theta=\bar X+v\cdot0.037$. All increments $z=\lambda v(\theta-X_l)$ have absolute value at most $0.137\lambda<b$ and clipping is inactive. Their mean equals $0.037\lambda$ and their average square is at most $\lambda^2(0.05^2+0.037^2)$. Therefore the mean log factor is at least
+\[
+ 0.037\lambda-
+ \frac{\lambda^2(0.05^2+0.037^2)}{2(1-b)}
+ >0.002580
+ >\frac{3.69}{3072}+(1-e)c+eb .
+\]
+Here $\log(1+z)\ge z-z^2/[2(1-|z|)]$ and $\log 40<3.69$, the latter by the first twelve exponential series terms. Thus both endpoints reject. Evaluating them using the data is only a deterministic bound on width.
+
+For the second part put $r=1/80$ and
+\[
+ g=\sqrt{r[1-(1-r)0.05^2]/(1-r)},\qquad
+ P_\pm=(1-r)P_0+r\delta_{\pm g/r}.
+\]
+Their means are $\pm g$ and their variances are one. Whenever the number of spikes is at most 48, replace each by an independent draw from $P_0$. Otherwise leave the sample unchanged. Conditionally on any such accepted spike pattern the observed law is exactly $P_0^n$. Hence either observed law dominates $\rho P_0^n$ with
+\[
+ \rho=\sum_{j=0}^{48}\binom{3072}{j}r^j(1-r)^{3072-j}>0.945 .
+\]
+The inequality follows by integer summation. Under $P_0^n$ the chance of missing either specified mean is at most $0.05/\rho$ per mean, including any independent randomization of the confidence procedure. Thus with probability at least $1-0.1/\rho>0.894$ both are covered, forcing diameter at least $2g>0.2247$.
+\end{proof}
+
+The finite-sample procedure does not require a small observed variance as an assumption. It is honest over the whole indicated class. Its short diameter is proved only on the specified support. The factor construction is related to betting and clipping methods in~\cite{wr,wr2}. The accompanying exact arithmetic check verifies the numerical comparisons by fractions, independently of floating-point inversion.
+
+
+\section{Related work and limitations}
+\topic{Point estimation}
+For one moment and one contamination bound the scalar rate is closely related to the minimax result of Bhatt et al.~\cite{bhatt}. Lugosi and Mendelson~\cite{lm} analyze trimmed means under replacement. Chen, Gao and Ren~\cite{cgr} develop a general decision framework using testing and contamination moduli. The ordered pairs in Theorem~\ref{thm:point} follow the cross-class perspective of Cai and Low~\cite{cl,cl2}. Liu and Gao~\cite{liu} exhibit an interaction between unknown contamination and smoothness in density estimation. Our estimates use a finite grid of block means even for an arbitrary coupling of the parameters.
+
+\topic{Confidence sets and auxiliary observations}
+Luo and Gao~\cite{luo} and Diakonikolas et al.~\cite{dia} study adaptive robust confidence sets, including Gaussian models. Wang and Ramdas~\cite{wr} address sequential coverage under contamination. Trusted observations arise in semi-verified learning~\cite{csv}, and samples of different reliability have been studied by Chaudhuri et al.~\cite{cha}. The specific comparison here separates the effect of independent location marks from a smaller additional ability to choose locations after seeing the data. The marker mechanism allows arbitrary dependence in the replacement values. The validation proof charges the effect of targeted deletion through a labelwise tail bound.
+
+\topic{Scope}
+The results concern fixed-confidence, fixed-time inference. They do not yield time-uniform guarantees, conditionally valid confidence statements given the marks or a bound under arbitrary dependence in the clean sample. In particular the fraction of marked locations is independent of the clean data before the adversary acts. The pilot construction uses large constants. Proposition~\ref{prop:finite} treats its own restricted scalar setting and does not make those constants small for arbitrary label sets. More efficient computation for general parameter descriptions and sharper constants remain of interest.
+\draftnote
+
+\begin{thebibliography}{12}\small
+\bibitem{bhatt} S. Bhatt, G. Fang, P. Li and G. Samorodnitsky. Minimax M-estimation under Adversarial Contamination. \href{https://proceedings.mlr.press/v162/bhatt22a.html}{ICML, PMLR 162, 1906--1924}, 2022.
+\bibitem{lm} G. Lugosi and S. Mendelson. Robust multivariate mean estimation. The optimality of trimmed mean. \arxiv{1907.11391}.
+\bibitem{cgr} M. Chen, C. Gao and Z. Ren. A General Decision Theory for Huber's $\varepsilon$-Contamination Model. \arxiv{1511.04144}.
+\bibitem{cl} T. T. Cai and M. G. Low. An adaptation theory for nonparametric confidence intervals. \arxiv{math/0503662}.
+\bibitem{cl2} T. T. Cai and M. G. Low. On adaptive estimation of linear functionals. \arxiv{math/0602299}.
+\bibitem{liu} H. Liu and C. Gao. Density Estimation with Contaminated Data. Minimax Rates and Theory of Adaptation. \arxiv{1712.07801}.
+\bibitem{luo} Y. Luo and C. Gao. Adaptive Robust Confidence Intervals. \arxiv{2410.22647}.
+\bibitem{dia} I. Diakonikolas, C. Gao, D. M. Kane and Y. Luo. Adaptive Robust Confidence Sets in High Dimensions. \arxiv{2610.15723}.
+\bibitem{wr} H. Wang and A. Ramdas. Huber-Robust Confidence Sequences. \arxiv{2301.09573}.
+\bibitem{wr2} H. Wang and A. Ramdas. Catoni-style confidence sequences for heavy-tailed mean estimation. \arxiv{2202.01250}.
+\bibitem{csv} M. Charikar, J. Steinhardt and G. Valiant. Learning from Untrusted Data. \arxiv{1611.02315}.
+\bibitem{cha} S. Chaudhuri, J. Li and T. A. Courtade. Robust Estimation Under Heterogeneous Corruption Rates. \arxiv{2508.15051}.
+\end{thebibliography}
+\end{document}

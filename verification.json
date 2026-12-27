@@ -1,0 +1,46 @@
+{
+  "python": "3.13.15",
+  "files": [
+    {
+      "file": "check.py",
+      "sha256": "4cd140c06ae78827518e9f0b0d309e67fecf2c98e8f9016bc82a2d3af7de7f3d"
+    },
+    {
+      "file": "eureka.tex",
+      "sha256": "b7467199da05a9205e7edc5f493771d5f8f40625a2486204bc6659fc40886f95"
+    },
+    {
+      "file": "experiments/exact.py",
+      "sha256": "080245616b286cfe66ecbc9135b85a85bc92462b22da43de7a25c75427bb30f7"
+    },
+    {
+      "file": "experiments/inference.py",
+      "sha256": "62b36c5002a0191d57dac1d7e726ef9b567a39e2c15814ed93f933ba2e36d011"
+    },
+    {
+      "file": "experiments/test_inference.py",
+      "sha256": "7094e9b07f5fd9b1fde27d122429bdb5b0a61bfa7e0057f4bab0b673026405e0"
+    },
+    {
+      "file": "paper/inference.pdf",
+      "sha256": "76d36773db473ac0d1789b80a188e142cd1cedeaaf90aab0720fe396790c3dfc"
+    },
+    {
+      "file": "paper/main.tex",
+      "sha256": "c4be42e29ee40771eed71b56ed014bbf5e52ce9f008dd92b810ba4b1680ccfdb"
+    }
+  ],
+  "checks": {
+    "experiments/exact.py": [
+      "Exact upper certificate. Counts 3073 signs 2 width 37/500 strict log margin at least 786227/158400000000",
+      "Exact lower certificate. Erasure probability above 0.945, diameter above 0.2247 with probability above 0.894.",
+      "Auxiliary numerical comparisons passed."
+    ],
+    "experiments/test_inference.py": [
+      "Profile and source selection scenarios 112",
+      "Aggregation trials 180",
+      "End-to-end estimator settings 10",
+      "Widths by bisection. Cases 3073 maximum 0.07381653"
+    ]
+  }
+}
